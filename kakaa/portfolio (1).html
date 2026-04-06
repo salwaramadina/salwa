@@ -1,0 +1,1264 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - Nama Panggilan Anda</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --coklat-terang: #d2b48c;
+        --cream: #f5f5dc;
+        --putih: #ffffff;
+        --coklat-gelap: #8b4513;
+        --abu-abu: #6b6b6b;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--coklat-gelap);
+        overflow-x: hidden;
+      }
+
+      /* Navbar */
+      .navbar {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        z-index: 1000;
+        box-shadow: 0 2px 20px rgba(139, 69, 19, 0.1);
+      }
+
+      .nav-profile {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .nav-profile img {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--coklat-terang);
+      }
+
+      .nav-name {
+        font-weight: 700;
+        color: var(--coklat-gelap);
+        font-size: 1.2rem;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--coklat-gelap);
+        font-weight: 500;
+        transition: all 0.3s ease;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--coklat-terang);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background: var(--coklat-terang);
+        transition: width 0.3s ease;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 0.3rem;
+        cursor: pointer;
+      }
+
+      .mobile-menu span {
+        width: 30px;
+        height: 3px;
+        background: var(--coklat-gelap);
+        transition: 0.3s;
+      }
+
+      /* Hero Section */
+      .hero {
+        height: 100vh;
+        background: linear-gradient(135deg, var(--cream) 0%, #fdf6e3 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 0 5%;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 5vw, 4rem);
+        margin-bottom: 1rem;
+        background: linear-gradient(45deg, var(--coklat-terang), var(--coklat-gelap));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      .hero p {
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+        color: var(--abu-abu);
+      }
+
+      .cv-btn {
+        background: var(--coklat-terang);
+        color: var(--putih);
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(210, 180, 140, 0.3);
+      }
+
+      .cv-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(210, 180, 140, 0.4);
+      }
+
+      /* Sections */
+      .section {
+        padding: 100px 5%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .section h2 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        text-align: center;
+        margin-bottom: 3rem;
+        color: var(--coklat-gelap);
+      }
+
+      /* About Section */
+      .about-container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-img {
+        width: 100%;
+        height: 450px; /* Lebih tinggi */
+        object-fit: cover;
+        object-position: 50% 20%; /* Pusatkan ke wajah (20% dari atas) */
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(139, 69, 19, 0.15);
+      }
+
+      .about-content h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        color: var(--coklat-terang);
+      }
+
+      .about-content p {
+        margin-bottom: 2rem;
+        font-size: 1.1rem;
+      }
+
+      .contact-list {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem;
+        background: var(--cream);
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+      }
+
+      .contact-item:hover {
+        transform: translateX(10px);
+      }
+
+      /* Creative Section */
+      .creative-tabs {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .tab-btn {
+        background: none;
+        border: 2px solid var(--coklat-terang);
+        padding: 1rem 2rem;
+        border-radius: 50px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: var(--coklat-gelap);
+      }
+
+      .tab-btn.active {
+        background: var(--coklat-terang);
+        color: var(--putih);
+      }
+
+      .tab-content {
+        display: none;
+      }
+
+      .tab-content.active {
+        display: block;
+      }
+
+      /* GRID 4 FOTO PER LINE - LEBIH BESAR */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 300px); /* FIXED 4 kolom @ 300px */
+        gap: 1.5rem;
+        justify-content: center; /* CENTER jika <4 foto */
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+
+      .portfolio-item {
+        background: var(--putih);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 40px rgba(139, 69, 19, 0.1);
+        transition: all 0.4s ease;
+        cursor: pointer;
+        width: 100%; /* Full width kolom */
+      }
+
+      .portfolio-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 25px 60px rgba(139, 69, 19, 0.2);
+      }
+
+      .editing-item:hover {
+        transform: translateY(-12px) scale(1.02);
+      }
+
+      .portfolio-img {
+        width: 100%;
+        height: 260px; /* LEBIH BESAR */
+        object-fit: cover;
+      }
+
+      .portfolio-info {
+        padding: 1.5rem;
+      }
+
+      /* Before After Badge */
+      .before-after-badge {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        color: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+        }
+        70% {
+          box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+        }
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 1300px) {
+        .portfolio-grid {
+          grid-template-columns: repeat(3, 280px); /* 3 kolom tablet besar */
+        }
+      }
+
+      @media (max-width: 1000px) {
+        .portfolio-grid {
+          grid-template-columns: repeat(2, 280px); /* 2 kolom tablet */
+        }
+      }
+
+      @media (max-width: 768px) {
+        .portfolio-grid {
+          grid-template-columns: 1fr; /* 1 kolom mobile */
+          gap: 1.2rem;
+        }
+        .portfolio-img {
+          height: 220px;
+        }
+      }
+
+      /* Prestasi Section */
+      .achievements-container {
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        gap: 4rem;
+        align-items: start;
+      }
+
+      .cert-slider {
+        position: relative;
+        height: 400px;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(139, 69, 19, 0.15);
+      }
+
+      .cert-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .cert-slide.active {
+        opacity: 1;
+      }
+
+      .cert-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .slider-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+      }
+
+      .slider-nav:hover {
+        background: var(--coklat-terang);
+        color: var(--putih);
+      }
+
+      .prev {
+        left: 1rem;
+      }
+      .next {
+        right: 1rem;
+      }
+
+      .achievement-desc {
+        margin-bottom: 2rem;
+      }
+
+      .achievement-desc h3 {
+        color: var(--coklat-terang);
+        margin-bottom: 1rem;
+      }
+
+      /* Modal Utama - Ukurannya sudah pas */
+      .modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 2000;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-content {
+        max-width: 85vw; /* 85% lebar layar */
+        max-height: 85vh; /* 85% tinggi layar */
+        width: 90%;
+        height: auto;
+        position: relative;
+        animation: modalSlide 0.3s ease;
+      }
+
+      .modal-img {
+        width: 100%;
+        height: auto; /* Auto height biar proporsional */
+        max-height: 75vh; /* Maks 75% tinggi layar */
+        object-fit: contain;
+        border-radius: 10px;
+      }
+
+      .modal-desc {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+        color: white;
+        padding: 2rem;
+        border-radius: 0 0 10px 10px;
+      }
+
+      .close-modal {
+        position: absolute;
+        top: -50px;
+        right: 0;
+        background: var(--coklat-terang);
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+      }
+
+      @keyframes modalSlide {
+        from {
+          transform: scale(0.7);
+          opacity: 0;
+        }
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .cv-btn {
+        background: var(--coklat-terang);
+        color: var(--putih);
+        padding: 1rem 2.5rem;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-block;
+        box-shadow: 0 10px 30px rgba(210, 180, 140, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cv-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 15px 40px rgba(210, 180, 140, 0.4);
+      }
+
+      .cv-btn:active {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 25px rgba(210, 180, 140, 0.3);
+      }
+
+      /* Download animation */
+      .cv-btn::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 0;
+        height: 0;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.6s,
+          height 0.6s;
+      }
+
+      .cv-btn.downloading::after {
+        width: 300px;
+        height: 300px;
+      }
+
+      /* Before After Modal - Disesuaikan */
+      .before-after-modal {
+        max-width: 85vw; /* 85% lebar */
+        max-height: 85vh; /* 85% tinggi */
+        width: 90%;
+        background: var(--putih);
+        border-radius: 20px;
+        padding: 2rem;
+        position: relative;
+        animation: modalSlide 0.4s ease;
+        box-shadow: 0 30px 100px rgba(0, 0, 0, 0.3);
+      }
+
+      .ba-container {
+        position: relative;
+        height: 450px; /* Dikurangi dari 500px */
+        margin-bottom: 2rem;
+        border-radius: 15px;
+        overflow: hidden;
+      }
+
+      .ba-image {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: all 0.5s ease;
+      }
+
+      #ba-after {
+        z-index: 2;
+        clip-path: inset(0 50% 0 0);
+      }
+
+      #ba-before {
+        z-index: 1;
+      }
+
+      .slider-handle {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 4px;
+        height: 100%;
+        background: white;
+        z-index: 3;
+        cursor: ew-resize;
+        transform: translateX(-50%);
+        box-shadow: -2px 0 5px rgba(0, 0, 0, 0.3);
+      }
+
+      .slider-handle::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+        border-radius: 50%;
+        border: 3px solid white;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .ba-desc {
+        text-align: center;
+        color: var(--coklat-gelap);
+        font-size: 1.1rem;
+        padding: 1rem;
+        background: var(--cream);
+        border-radius: 15px;
+        margin-top: 1rem;
+      }
+
+      .toggle-btns {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .toggle-btn {
+        background: var(--coklat-terang);
+        color: var(--putih);
+        border: none;
+        padding: 0.8rem 1.5rem;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .toggle-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(210, 180, 140, 0.4);
+      }
+
+      /* Mobile Responsive Modal */
+      @media (max-width: 768px) {
+        .modal-content {
+          max-width: 95vw;
+          max-height: 90vh;
+        }
+
+        .modal-img {
+          max-height: 80vh;
+        }
+
+        .before-after-modal {
+          max-width: 95vw;
+          max-height: 90vh;
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+
+        .ba-container {
+          height: 350px; /* Lebih kecil di mobile */
+        }
+      }
+
+      /* Prestasi Slider FULLSIZE */
+      .cert-slider {
+        position: relative;
+        height: 500px; /* Lebih besar */
+        overflow: hidden;
+        border-radius: 25px;
+        box-shadow: 0 25px 70px rgba(139, 69, 19, 0.2);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .cert-slider:hover {
+        transform: scale(1.02);
+        box-shadow: 0 35px 90px rgba(139, 69, 19, 0.3);
+      }
+
+      .cert-slide {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.5s ease;
+      }
+
+      .cert-slide.active {
+        opacity: 1;
+      }
+
+      .cert-slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .cert-label {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--coklat-terang);
+        color: var(--putih);
+        padding: 0.8rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        animation: labelSlide 0.5s ease;
+      }
+
+      .karya-label {
+        background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+      }
+
+      @keyframes labelSlide {
+        from {
+          transform: translateX(100px);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .slider-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.95);
+        border: none;
+        width: 55px;
+        height: 55px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        transition: all 0.3s ease;
+        z-index: 10;
+      }
+
+      .slider-nav:hover {
+        background: var(--coklat-terang);
+        color: var(--putih);
+        transform: translateY(-50%) scale(1.1);
+      }
+
+      .prev {
+        left: 15px;
+      }
+      .next {
+        right: 15px;
+      }
+
+      /* Cert Modal FULLSCREEN */
+      #certModal .cert-modal-content {
+        max-width: 95vw;
+        max-height: 95vh;
+        width: 98%;
+        height: 98%;
+        position: relative;
+        background: rgba(0, 0, 0, 0.98);
+        border-radius: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        animation: modalSlide 0.4s ease;
+      }
+
+      .cert-modal-img {
+        width: 100%;
+        height: 90vh;
+        object-fit: contain;
+        border-radius: 10px;
+        max-width: 100%;
+      }
+
+      .cert-modal-label {
+        position: absolute;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(210, 180, 140, 0.95);
+        color: var(--putih);
+        padding: 1.2rem 2.5rem;
+        border-radius: 50px;
+        font-size: 1.4rem;
+        font-weight: 800;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      @media (max-width: 768px) {
+        .cert-slider {
+          height: 400px;
+        }
+
+        .cert-modal-img {
+          height: 85vh;
+        }
+
+        .cert-modal-label {
+          font-size: 1.2rem;
+          padding: 1rem 2rem;
+          bottom: 20px;
+        }
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .navbar {
+          padding: 1rem 5%;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .mobile-menu {
+          display: flex;
+        }
+
+        .about-container,
+        .achievements-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+          text-align: center;
+        }
+
+        .about-img {
+          max-width: 100%;
+          height: 300px;
+        }
+
+        .section {
+          padding: 80px 5%;
+        }
+
+        .creative-tabs {
+          flex-direction: column;
+          align-items: center;
+        }
+
+        .tab-btn {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .ba-container {
+          height: 300px;
+        }
+
+        .before-after-modal {
+          margin: 1rem;
+          padding: 1.5rem;
+        }
+
+        .toggle-btns {
+          flex-direction: column;
+          align-items: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="nav-profile">
+        <img src="./asset/WhatsApp Image 2026-04-06 at 18.00.07-fotor-20260406194836.png" alt="Profile" />
+        <span class="nav-name">Salwa Ramadina</span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#beranda">Beranda</a></li>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#kreatif">Visual & Kreatif</a></li>
+        <li><a href="#prestasi">Prestasi</a></li>
+      </ul>
+      <div class="mobile-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+      <h1>Selamat Datang</h1>
+      <p>Saya adalah kreator visual yang passionate dalam menghadirkan karya-karya indah melalui fotografi, dekorasi, dan editing.</p>
+      <!-- HAPUS onclick="downloadCV()" - BIARKAN HTML LINK SAJA -->
+      <a href="./asset/Salwa_CVNEW.pdf" class="cv-btn" download="Salwa_Ramadina_CV.pdf"> Download CV <i class="fas fa-download"></i> </a>
+    </section>
+
+    <!-- About Section -->
+    <section id="tentang" class="section">
+      <h2>Tentang Saya</h2>
+      <div class="about-container">
+        <img src="./asset/WhatsApp_Image_2026-04-06_at_18.00.07-removebg-preview.png" alt="About" class="about-img" />
+        <div class="about-content">
+          <h3>Halo, Saya Salwa Ramadina Putri Utari</h3>
+          <p>
+            Saya merupakan mahasiswa semester 6 Program Studi Pertanian Berkelanjutan yang memiliki minat di bidang fotografi dan industri kreatif. Memiliki kemampuan dasar dalam fotografi dan editing foto, serta mampu mengarahkan gaya atau
+            pose saat pemotretan. Berpengalaman dalam menata dekorasi acara seperti ulang tahun serta mengatur konsep visual agar menarik dan estetik. Terbiasa bekerja dalam tim, aktif, dan siap membantu kebutuhan studio. Memiliki semangat
+            belajar tinggi dan siap berkembang di lingkungan kerja profesional.
+          </p>
+          <div class="contact-list">
+            <div class="contact-item">
+              <i class="fas fa-envelope" style="color: var(--coklat-terang); font-size: 1.5rem"></i>
+              <span>awwaputri24@gmail.com </span>
+            </div>
+            <div class="contact-item">
+              <i class="fab fa-whatsapp" style="color: #25d366; font-size: 1.5rem"></i>
+              <span>+62 817-7982-8452</span>
+            </div>
+            <div class="contact-item">
+              <i class="fas fa-map-marker-alt" style="color: var(--coklat-terang); font-size: 1.5rem"></i>
+              <span>sumbawa - nusa tenggara barat</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creative Section -->
+    <section id="kreatif" class="section">
+      <h2>Visual & Kreatif</h2>
+      <div class="creative-tabs">
+        <button class="tab-btn active" data-tab="fotografi">Fotografi</button>
+        <button class="tab-btn" data-tab="dekorasi">Dekorasi Acara</button>
+        <button class="tab-btn" data-tab="editing">Editing Foto</button>
+      </div>
+
+      <!-- Fotografi Tab -->
+      <div class="tab-content active" id="fotografi">
+        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--coklat-terang)">Fotografi</h3>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem">Memiliki kemampuan dasar dalam fotografi serta mampu mengarahkan pose dan gaya saat pemotretan untuk menghasilkan foto yang menarik dan estetik.</p>
+        <div class="portfolio-grid">
+          <div class="portfolio-item" onclick="openModal('./asset/foto1.jpeg')">
+            <img src="./asset/foto1.jpeg" class="portfolio-img" alt="Foto 1" />
+            <div class="portfolio-info"><h4></h4></div>
+          </div>
+          <div class="portfolio-item" onclick="openModal('./asset/foto2.jpeg')">
+            <img src="./asset/foto2.jpeg" class="portfolio-img" alt="Foto 2" />
+            <div class="portfolio-info"><h4></h4></div>
+          </div>
+          <div class="portfolio-item" onclick="openModal('./asset/foto3.jpeg')">
+            <img src="./asset/foto3.jpeg" class="portfolio-img" alt="Foto 3" />
+            <div class="portfolio-info"><h4></h4></div>
+          </div>
+          <div class="portfolio-item" onclick="openModal('./asset/foto4.jpeg')">
+            <img src="./asset/foto4.jpeg" class="portfolio-img" alt="Foto 4" />
+            <div class="portfolio-info"><h4></h4></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dekorasi Tab -->
+      <div class="tab-content" id="dekorasi">
+        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--coklat-terang)">Dekorasi Acara</h3>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem">Memiliki pengalaman dalam menata dekorasi acara seperti ulang tahun, sunatan, dan akikah, dengan kemampuan menyusun konsep visual yang menarik dan estetik.</p>
+        <div class="portfolio-grid">
+          <div class="portfolio-item" onclick="openModal('./asset/dekor1.jpeg')">
+            <img src="./asset/dekor1.jpeg" class="portfolio-img" alt="Dekor 1" />
+            <div class="portfolio-info">
+              <h4></h4>
+            </div>
+          </div>
+          <div class="portfolio-item" onclick="openModal('./asset/dekor2.jpeg')">
+            <img src="./asset/dekor2.jpeg" class="portfolio-img" alt="Dekor 2" />
+            <div class="portfolio-info">
+              <h4></h4>
+            </div>
+          </div>
+          <div class="portfolio-item" onclick="openModal('./asset/dekor3.jpeg')">
+            <img src="./asset/dekor3.jpeg" class="portfolio-img" alt="Dekor 3" />
+            <div class="portfolio-info">
+              <h4>  </h4>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editing Foto Tab - BEFORE AFTER -->
+      <div class="tab-content" id="editing">
+        <h3 style="text-align: center; margin-bottom: 2rem; color: var(--coklat-terang)">Editing Foto</h3>
+        <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem">Memiliki kemampuan dasar dalam editing foto menggunakan Canva, Photoshop dan meitu untuk meningkatkan kualitas visual agar lebih menarik dan estetik.</p>
+        <div class="portfolio-grid">
+          <div class="portfolio-item editing-item" onclick="openBeforeAfterModal('./asset/a1.jpeg', './asset/b1.jpeg')">
+            <img src="./asset/a1.jpeg" class="portfolio-img" alt="Edit 1" />
+            <div class="portfolio-info">
+              <h4></h4>
+              <div class="before-after-badge"><i class="fas fa-magic"></i> Before/After</div>
+            </div>
+          </div>
+          <div class="portfolio-item editing-item" onclick="openBeforeAfterModal('./asset/a2.jpeg', './asset/b2.jpeg')">
+            <img src="./asset/a2.jpeg" class="portfolio-img" alt="Edit 2" />
+            <div class="portfolio-info">
+              <h4></h4>
+              <div class="before-after-badge"><i class="fas fa-magic"></i> Before/After</div>
+            </div>
+          </div>
+          <div class="portfolio-item editing-item" onclick="openBeforeAfterModal('./asset/a3.jpeg', './asset/b3.jpeg')">
+            <img src="./asset/a3.jpeg" class="portfolio-img" alt="Edit 3" />
+            <div class="portfolio-info">
+              <h4></h4>
+              <div class="before-after-badge"><i class="fas fa-magic"></i> Before/After</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prestasi Section -->
+    <section id="prestasi" class="section">
+      <h2>Prestasi</h2>
+      <div class="achievements-container">
+        <!-- Slider FULLSIZE - Bisa diklik -->
+        <div class="cert-slider" id="certSlider">
+          <div class="cert-slide active">
+            <img src="./asset/E-CERTIFICATE WINNER OF NATIONAL SCIENTIFIC POSTER INSECT DAY 2023_page-0001.jpg" alt="Sertifikat 1" data-type="sertifikat" />
+            <div class="cert-label">Sertifikat</div>
+          </div>
+          <div class="cert-slide">
+            <img src="./asset/karya.jpeg" alt="Karya 1" data-type="karya" />
+            <div class="cert-label karya-label">Karya</div>
+          </div>
+          <!-- BUTTON DI DALAM SLIDER CONTAINER -->
+          <button class="slider-nav prev" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+          <button class="slider-nav next" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Deskripsi -->
+        <div>
+          <div class="achievement-desc">
+            <h3>Lomba Poster Ilmiah Nasional</h3>
+            <p>Juara 2 Lomba Poster Ilmiah Nasional – UGM Insecday (2023) | Mendesain poster ilmiah dengan mengolah informasi menjadi visual yang menarik, komunikatif, dan mudah dipahami, serta menyesuaikan desain dengan tema dan kriteria lomba.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cert Modal FULLSCREEN -->
+    <div id="certModal" class="modal">
+      <div class="cert-modal-content">
+        <span class="close-modal" onclick="closeCertModal()">&times;</span>
+        <img id="certModalImage" class="cert-modal-img" src="" alt="Prestasi" />
+        <div id="certModalLabel" class="cert-modal-label"></div>
+      </div>
+    </div>
+
+    <!-- Cert Modal FULLSCREEN -->
+    <div id="certModal" class="modal">
+      <div class="cert-modal-content">
+        <span class="close-modal" onclick="closeCertModal()">&times;</span>
+        <img id="certModalImage" class="cert-modal-img" src="" alt="Prestasi" />
+        <div id="certModalLabel" class="cert-modal-label"></div>
+      </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="modal">
+      <div class="modal-content">
+        <span class="close-modal" onclick="closeModal()">&times;</span>
+        <img id="modalImage" class="modal-img" src="" alt="Full Image" />
+        <div id="modalDesc" class="modal-desc"></div>
+      </div>
+    </div>
+
+    <!-- Before After Modal -->
+    <div id="beforeAfterModal" class="modal">
+      <div class="before-after-modal">
+        <span class="close-modal" onclick="closeBeforeAfterModal()" style="top: -60px">&times;</span>
+
+        <div class="ba-container">
+          <img id="ba-before" class="ba-image" src="" alt="Before" />
+          <img id="ba-after" class="ba-image" src="" alt="After" />
+          <div class="slider-handle" id="sliderHandle"></div>
+        </div>
+
+        <div id="ba-desc" class="ba-desc"></div>
+
+        <div class="toggle-btns">
+          <button class="toggle-btn" onclick="showBefore()"><i class="fas fa-undo"></i> Show Before</button>
+          <button class="toggle-btn" onclick="showAfter()"><i class="fas fa-redo"></i> Show After</button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+
+      function downloadCV(event) {
+        // Prevent default link behavior
+        event.preventDefault();
+
+        // Get the CV link
+        const cvLink = event.target.closest("a");
+        const cvUrl = cvLink.href;
+
+        // Create temporary download link
+        const tempLink = document.createElement("a");
+        tempLink.href = cvUrl;
+        tempLink.download = "Salwa_Ramadina_CV.pdf"; // Nama file download
+        tempLink.style.display = "none";
+
+        // Append to body, trigger download, then remove
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+
+        // Optional: Show download feedback
+        console.log("CV Downloaded: Salwa_Ramadina_CV.pdf");
+      }
+
+      // Smooth scrolling ke setiap anchor link
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+        });
+      });
+
+      // Tab Visual & Kreatif
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+        });
+      });
+
+      // Slider Sertifikat Prestasi
+      let currentSlide = 0;
+      const slides = document.querySelectorAll(".cert-slide");
+      const totalSlides = slides.length;
+
+      document.querySelector(".next").addEventListener("click", () => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide + 1) % totalSlides;
+        slides[currentSlide].classList.add("active");
+      });
+
+      document.querySelector(".prev").addEventListener("click", () => {
+        slides[currentSlide].classList.remove("active");
+        currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+        slides[currentSlide].classList.add("active");
+      });
+
+      // Modal Gambar Klik Pada Portfolio
+      function openModal(imgSrc, desc) {
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImage");
+        const modalDesc = document.getElementById("modalDesc");
+
+        modal.style.display = "flex";
+        modalImg.src = imgSrc;
+        modalDesc.textContent = desc;
+      }
+
+      function closeModal() {
+        document.getElementById("imageModal").style.display = "none";
+      }
+
+      // Modal Before After (Editing)
+      function openBeforeAfterModal(beforeImg, afterImg, desc) {
+        document.getElementById("ba-before").src = beforeImg;
+        document.getElementById("ba-after").src = afterImg;
+        document.getElementById("ba-desc").textContent = desc;
+        document.getElementById("beforeAfterModal").style.display = "flex";
+        initSlider();
+      }
+
+      function closeBeforeAfterModal() {
+        document.getElementById("beforeAfterModal").style.display = "none";
+      }
+
+      // Slider drag untuk before/after
+      let isDragging = false;
+
+      function initSlider() {
+        const slider = document.getElementById("sliderHandle");
+        const afterImg = document.getElementById("ba-after");
+
+        afterImg.style.clipPath = "inset(0 50% 0 0)";
+        slider.style.left = "50%";
+
+        const dragHandler = (e) => {
+          if (!isDragging) return;
+
+          const rect = document.querySelector(".ba-container").getBoundingClientRect();
+          const x = (e.clientX || e.touches[0].clientX) - rect.left;
+          const slidePercent = Math.max(0, Math.min(100, (x / rect.width) * 100));
+
+          afterImg.style.clipPath = `inset(0 ${100 - slidePercent}% 0 0)`;
+          slider.style.left = slidePercent + "%";
+        };
+
+        const startDrag = (e) => {
+          isDragging = true;
+          e.preventDefault();
+        };
+
+        const stopDrag = () => {
+          isDragging = false;
+        };
+
+        // Mouse events
+        slider.onmousedown = startDrag;
+        document.onmousemove = dragHandler;
+        document.onmouseup = stopDrag;
+
+        // Touch events
+        slider.ontouchstart = startDrag;
+        document.ontouchmove = dragHandler;
+        document.ontouchend = stopDrag;
+      }
+
+      // Tombol "Show Before"
+      function showBefore() {
+        const afterImg = document.getElementById("ba-after");
+        const slider = document.getElementById("sliderHandle");
+        afterImg.style.clipPath = "inset(0 0 0 0)";
+        slider.style.left = "0%";
+      }
+
+      // Tombol "Show After"
+      function showAfter() {
+        const afterImg = document.getElementById("ba-after");
+        const slider = document.getElementById("sliderHandle");
+        afterImg.style.clipPath = "inset(0 50% 0 0)";
+        slider.style.left = "50%";
+      }
+
+      // Tutup modal saat klik area luar
+      window.onclick = function (event) {
+        const imageModal = document.getElementById("imageModal");
+        const baModal = document.getElementById("beforeAfterModal");
+        if (event.target === imageModal) {
+          closeModal();
+        }
+        if (event.target === baModal) {
+          closeBeforeAfterModal();
+        }
+      };
+
+      // Download CV (ganti link jika kamu punya file PDF)
+      function downloadCV() {
+        window.open("https://example.com/cv.pdf", "_blank");
+      }
+
+      // Efek navbar saat scroll
+      window.addEventListener("scroll", () => {
+        const navbar = document.querySelector(".navbar");
+        if (window.scrollY > 100) {
+          navbar.style.background = "rgba(255, 255, 255, 0.98)";
+        } else {
+          navbar.style.background = "rgba(255, 255, 255, 0.95)";
+        }
+      });
+    </script>
+  </body>
+</html>
